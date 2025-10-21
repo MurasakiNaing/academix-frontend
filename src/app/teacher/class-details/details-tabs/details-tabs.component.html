@@ -1,0 +1,45 @@
+<div class="font-medium">
+    <div>
+        <!-- About -->
+        <input type="radio" name="tab" id="classwork" class="hidden peer/classwork" checked />
+        <label (click)="onTabClicked('classwork')" for="classwork"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/classwork:text-blue-600 peer-checked/classwork:border-blue-600">
+            Classwork
+        </label>
+        
+        <input type="radio" name="tab" id="students" class="hidden peer/students" />
+        <label (click)="onTabClicked('students')" for="students"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/students:text-blue-600 peer-checked/students:border-blue-600">
+            Students
+        </label>
+
+        <input type="radio" name="tab" id="grades" class="hidden peer/grades" />
+        <label (click)="onTabClicked('grades')" for="grades"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/grades:text-blue-600 peer-checked/grades:border-blue-600">
+            Grades
+        </label>
+
+        <input type="radio" name="tab" id="exams" class="hidden peer/exams" />
+        <label (click)="onTabClicked('exams')" for="exams"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/exams:text-blue-600 peer-checked/exams:border-blue-600">
+            Exams
+        </label>
+
+        <div class="border-b"></div>
+
+        <div class="hidden peer-checked/classwork:block mt-4">
+            <app-classwork-tab [classId]="classId()" [subjectCode]="code()" />
+        </div>
+
+        <div class="hidden peer-checked/students:block mt-4">
+            <app-students-tab [students]="students()" />
+        </div>
+        
+        <div class="hidden peer-checked/grades:block mt-4">
+            <app-grades-tab [gradeTableDto]="grades()" />
+        </div>
+        @if (activeTab() === 'exams') {
+            <app-exams-tab [classId]="classId()" [subjectCode]="code()" />
+        }
+    </div>
+</div>

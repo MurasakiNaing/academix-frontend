@@ -1,0 +1,15 @@
+<h1 class="text-3xl text-gray-900"> {{ title() }} </h1>
+
+<swiper-container #swiperContainer class="mySwiper py-5" [spaceBetween]="10" [navigation]="true"
+    [pagination]="{ clickable: true }" [watchOverflow]="false" [breakpoints]="breakpoints" init="false">
+
+    @for (item of carouselItems(); track $index) {
+        <swiper-slide>
+            <ng-container *ngIf="itemTemplate() as template">
+                <ng-container
+                    *ngTemplateOutlet="template; context: { $implicit: item, index: $index }">
+                </ng-container>
+            </ng-container>
+        </swiper-slide>
+    }
+</swiper-container>

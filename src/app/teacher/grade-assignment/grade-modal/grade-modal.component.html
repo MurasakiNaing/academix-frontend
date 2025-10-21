@@ -1,0 +1,57 @@
+<div id="grading-modal" class="hidden overflow-y-scroll overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    @if (selected(); as selected) {
+    <div class="p-6 bg-white w-[100%] sm:w-[80%] md:w-[75%] lg:w-[50%] rounded-lg">
+        <div class="flex justify-between items-start mb-4">
+            <div class="mt-[50px] md:mt-2">
+                <h3 class="text-2xl font-bold" id="modal-student-name">{{ selected.name }}</h3>
+                <p class="text-sm text-gray-500">Submitted on: {{ selected.submittedTime | date: 'MMM d, y, h:mm a' }}</p>
+            </div>
+            <button (click)="closeModal()" class="text-gray-400 bg-transparent cursor-pointer hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center">
+                <lucide-icon name="x"></lucide-icon>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Left: Submission Preview -->
+            <div class="bg-white p-4 rounded-lg border w-full border-gray-200 col-span-1 md:col-span-1 lg:col-span-2">
+                <h4 class="font-semibold mb-3">Submitted Files</h4>
+                <div class="space-y-3 mb-4 overflow-y-scroll max-h-[395px]">
+                    @for (file of fileUrls(); track $index) {
+                            <li>
+                                <a [href]="file.url" [download]="prepareFileName(file.fileName)" class="flex items-center text-sm text-blue-600 hover:underline p-2 rounded-md bg-gray-100 hover:bg-gray-200">
+                                    <img [src]="getFileIcon(file.type)" class="w-[20px] h-[20px] mr-2" alt=""> {{ prepareFileName(file.fileName) }}
+                                </a>
+                            </li>
+                    }
+                    @for (link of submissionAttachments()?.linkUrls; track $index) {
+                        <a [href]="link" class="flex items-center text-sm p-2 rounded-md bg-gray-100 hover:bg-gray-200 text-blue-600 hover:underline">
+                            <lucide-icon name="link" [size]="20" class="text-black mr-1"></lucide-icon> 
+                            <span>{{ link }}</span>
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <!-- Right: Grading & Feedback -->
+            <form [formGroup]="studentGradeForm" class="bg-white p-4 rounded-lg border w-full border-gray-200 flex flex-col col-span-1 md:col-span-1 lg:col-span-2">
+                <h4 class="font-semibold mb-3">Grade & Feedback</h4>
+                <div class="mb-4">
+                    <label for="score" class="block mb-2 text-sm font-medium text-gray-900">Score</label>
+                    <div class="flex items-center">
+                        <input formControlName="score" type="number" id="score" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter score" required>
+                        <span class="ml-2 text-gray-500">/ {{ points() }}</span>
+                    </div>
+                </div>
+                <div class="flex-grow flex flex-col">
+                    <label for="feedback" class="block mb-2 text-sm font-medium text-gray-900">Feedback</label>
+                    <textarea formControlName="feedback" id="feedback" rows="8" class="flex-grow block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500" placeholder="Write your feedback here..."></textarea>
+                </div>
+                <div class="mt-4 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100">Cancel</button>
+                    <button (click)="saveGrade()" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300">Submit Grade</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    }
+</div>

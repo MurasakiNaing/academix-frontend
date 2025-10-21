@@ -1,0 +1,20 @@
+<div class="flex items-center py-3 border-b border-gray-300">
+    <label class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 transition">
+        <input (click)="checkboxClicked($event)" type="checkbox" [checked]="isChecked()" [value]="student().id" class="w-5 h-5 text-blue-600 rounded border-2 focus:outline-none focus:ring-0 border-gray-600 cursor-pointer"/>
+    </label>
+    <div class="flex items-center flex-grow ml-3">
+        <img [src]="student().profileUrl" alt="{{ student().name }}" class="w-10 h-10 rounded-full object-cover border border-gray-300" />
+        <span class="ml-3 text-gray-800 text-lg font-medium">{{ student().name }}</span>
+    </div>
+    <button aria-label="More actions" [id]="'triggerBtn' + student().id" class="p-2 rounded-full focus:outline-none hover:bg-gray-200 cursor-pointer">
+        <lucide-icon name="ellipsis-vertical"></lucide-icon>
+    </button>
+
+    <div [id]="'studentActionDropdown' + student().id" class="absolute mt-2 right-0 z-20 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44">
+        <ul class="py-2 text-sm text-gray-700" aria-labelledby="triggerBtn">
+        <li>
+            <a id="material" class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Email</a>
+        </li>
+        </ul>
+    </div>
+</div>

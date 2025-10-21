@@ -1,0 +1,34 @@
+<div class="mt-4">
+    <div>
+        <input type="radio" name="tab" id="classwork" class="hidden peer/classwork" checked />
+        <label for="classwork"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/classwork:text-blue-600 peer-checked/classwork:border-blue-600">
+            Classworks
+        </label>
+
+        <input type="radio" name="tab" id="exams" class="hidden peer/exams" />
+        <label for="exams"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/exams:text-blue-600 peer-checked/exams:border-blue-600">
+            Exams
+        </label>
+
+        <input type="radio" name="tab" id="assignments" class="hidden peer/assignments" />
+        <label for="assignments"
+            class="me-2 text-lg text-gray-600 inline-block px-2 py-3 border-b-2 border-transparent cursor-pointer hover:bg-gray-100 hover:text-gray-800 peer-checked/assignments:text-blue-600 peer-checked/assignments:border-blue-600">
+            Assignemnts
+        </label>
+
+        <div class="hidden peer-checked/classwork:block mt-4">
+            <p>Classworks</p>
+            <app-classwork-tab [classId]="classId()" [subjectCode]="subjectCode()" />
+        </div>
+
+        <div class="hidden peer-checked/exams:block mt-4">
+            <p>Exams</p>
+        </div>
+
+        <div class="hidden peer-checked/assignments:block mt-4">
+            <p>Assignments</p>
+        </div>
+    </div>
+</div>

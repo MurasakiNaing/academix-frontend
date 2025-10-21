@@ -1,0 +1,41 @@
+<div class="mt-3 mb-4">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">Student Grades</h1>
+    @if (gradeTableDto(); as gradeTable) {
+        <div class="overflow-x-auto bg-white rounded-lg shadow-lg">
+            <table class="w-full border-collapse">
+                <thead class="bg-gray-200 text-sm">
+                    <tr>
+                        <!-- Sortable Name Header -->
+                        <th class="p-4 text-left border-b border-gray-300">
+                            <button id="sortByNameBtn" class="flex items-center font-bold text-gray-700 hover:text-blue-600 transition-colors duration-200">
+                                Name
+                            </button>
+                        </th>
+                        @for (exam of gradeTable.exams; track exam.examId) {
+                            <th>
+                                {{ exam.title }}
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="text-center">
+                        <td class="p-4 text-left border-b border-gray-300">Average</td>
+                        @for (exam of gradeTable.exams; track exam.examId) {
+                            <td class="p-4 border-b border-gray-300">{{ calculateAverage(exam.examId) }}</td>
+                        }
+                    </tr>
+
+                    @for (student of gradeTable.students; track student.enrollmentId) {
+                        <tr class="hover:bg-gray-100 transition-colors duration-200 text-center">
+                            <td class="p-4 text-left border-b border-gray-200">{{ student.studentName }}</td>
+                            @for (result of student.grades; track result.examId) {
+                                <td class="p-4 border-b border-gray-200">{{ result.score ? result.score : 'Pending result' }}</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

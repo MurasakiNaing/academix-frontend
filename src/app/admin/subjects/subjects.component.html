@@ -1,0 +1,102 @@
+<!-- Add Subject -->
+<div class="bg-white border border-gray-200 rounded-lg shadow-md pt-5 px-5 mb-5">
+    <h2 class="text-[24px] mb-2">Add Subject</h2>
+    <form [formGroup]="subjectForm" (submit)="addSubject()" class="mb-5">
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-2">
+                <input formControlName="code" type="text" id="subjectCode" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter subject code" required>
+            </div>
+            <div class="col-span-12 lg:col-span-3">
+                <input formControlName="name" type="text" id="subjectName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter subject name" required>
+            </div>
+            <div class="col-span-12 lg:col-span-2">
+                <select formControlName="curriculumId" id="curriculum" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="''">Select curriculum</option>
+                    @for (curriculum of subjectMetadata().curriculums; track curriculum.id) {
+                        <option [value]="curriculum.id">{{curriculum.name}}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-span-12 lg:col-span-2">
+                <select formControlName="gradeId" id="grade" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="''">Select Grade</option>
+                    @for (grade of subjectMetadata().grades; track grade.id) {
+                        <option [value]="grade.id">{{ grade.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-span-12 lg:col-span-3">
+                <button type="submit" class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2">Add Subject</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="flex items-center justify-end mb-3 gap-6">
+
+    <div>
+        <select (change)="filterSubject($event)" id="curriculum" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+            <option selected>All curriculum</option>
+            <option value="1">CIE</option>
+            <option value="2">Edexcel</option>
+        </select>
+    </div>
+
+    <div class="inline-block">
+        Showing
+        <select id="pageSize" [value]="pageSize()" (change)="onPageSizeChange($event)" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-[55px] p-2.5">
+            <option selected value="10">10</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="30">30</option>
+        </select> of {{ pageResults().count }} results
+    </div>
+</div>
+
+<!-- Subject List -->
+<div class="relative overflow-x-auto mb-5">
+    <table class="w-full text-sm text-left rtl:text-right">
+        <thead class="text-md text-gray-800 uppercase bg-gray-50">
+            <tr class="border-b border-gray-200">
+                <th class="px-6 py-3">Subject Code</th>
+                <th class="px-6 py-3">Subject Name</th>
+                <th class="px-6 py-3">Curriculum</th>
+                <th class="px-6 py-3">Edit / Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (pageResults()) {
+                @for (subject of pageResults().content; track $index) {
+                    <tr class="border-b border-gray-200">
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                            {{ subject.code }}
+                        </td>
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                            {{ subject.name }}
+                        </td>
+                        
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                            {{ subject.curriculumName }}
+                        </td>
+                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <a class="text-slate-800 hover:underline flex items-center cursor-pointer">
+                                    <lucide-icon name="pencil" [size]="20" class="mr-1"></lucide-icon>Edit
+                                </a>
+                                <p class="mx-4">/</p>
+                                <a (click)="deleteSubject(subject.code)" class="text-slate-800 hover:underline flex items-center cursor-pointer">
+                                    <lucide-icon name="trash-2" [size]="20" class="mr-1" [strokeWidth]="2"></lucide-icon>Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+@if (pageResults().count) {
+    <app-pagination [pagination]="pageResults()" (pageChanged)="handleOnPageChange($event)"></app-pagination>
+}

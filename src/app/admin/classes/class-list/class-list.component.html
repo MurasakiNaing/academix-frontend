@@ -1,0 +1,126 @@
+<!-- Add Class -->
+<div class="bg-white border border-gray-200 rounded-lg shadow-md pt-5 px-5 mb-5">
+    <h2 class="text-[24px] mb-2">Add Class</h2>
+    <form [formGroup]="addClassForm" (submit)="addClass()" class="mb-5">
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-2">
+                <input formControlName="name" type="text" id="subjectName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter class name" required>
+            </div>
+            <div class="col-span-12 lg:col-span-3">
+                <select formControlName="gradeId" id="grade" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="''">Select Grade</option>
+                    @for (grade of metadata().grades; track grade.id) {
+                        <option [value]="grade.id">{{ grade.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-span-12 lg:col-span-3">
+                <select formControlName="academicYearId" id="academicYear" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="''">Select Academic Year</option>
+                    @for (year of metadata().academicYears; track year.id) {
+                        <option [value]="year.id">{{ year.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-span-12 lg:col-span-2">
+                <select formControlName="curriculumId" id="curriculum" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="''">Select curriculum</option>
+                    @for (curriculum of metadata().curriculums; track curriculum.id) {
+                        <option [value]="curriculum.id">{{ curriculum.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-span-12 lg:col-span-2">
+                <button type="submit" class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2">Add Class</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<form class="flex items-center justify-end mb-3 gap-6"  [formGroup]="filterForm">
+
+    <div>
+        <select id="gradeFilter" (change)="filterClass()" formControlName="gradeId" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+            <option [value]="null">All Grade</option>
+            @for (grade of metadata().grades; track grade.id) {
+                <option [value]="grade.id">{{ grade.name }}</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <select id="academicFilter" (change)="filterClass()" formControlName="academicYearId" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+            <option [value]="null">All Academic Years</option>
+            @for (year of metadata().academicYears; track year.id) {
+                <option [value]="year.id">{{ year.name }}</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <select id="curriculumFilter" (change)="filterClass()" formControlName="curriculumId" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+            <option [value]="null">All curriculum</option>
+            @for (curriculum of metadata().curriculums; track curriculum.id) {
+                <option [value]="curriculum.id">{{ curriculum.name }}</option>
+            }
+        </select>
+    </div>
+    <div>
+        <select id="isCurrent" (change)="filterClass()" formControlName="isCurrent" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+            <option value="true">Ongoing</option>
+            <option value="false">Finished</option>
+        </select>
+    </div>
+
+    <div class="inline-block">
+        Showing
+        <select id="pageSize" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-[55px] p-2.5">
+            <option selected value="10">10</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="30">30</option>
+        </select> of {{ pageResults().count }} results
+    </div>
+</form>
+
+<!-- Class List Table -->
+<div class="relative overflow-x-auto mb-5">
+    <table class="w-full text-sm text-left rtl:text-right">
+        <thead class="text-md text-gray-800 uppercase bg-gray-50">
+            <tr class="border-b border-gray-200">
+                <th scope="col" class="px-6 py-3">Class Name</th>
+                <th scope="col" class="px-6 py-3">Academic Year</th>
+                <th scope="col" class="px-6 py-3">Grade</th>
+                <th scope="col" class="px-6 py-3">Curriculum</th>
+                <th scope="col" class="px-6 py-3">Status</th>
+                <th scope="col" class="px-6 py-3 w-[200px]"></th>
+            </tr>
+        </thead>
+        <tbody>
+           @for (schoolClass of pageResults().content; track $index) {
+
+               <tr class="border-b border-gray-200">
+                   <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                       {{ schoolClass.name }}
+                   </td>
+                   <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                       {{ schoolClass.academicYearName}}
+                   </td>
+                   <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                       {{ schoolClass.gradeName }}
+                   </td>
+                   <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                       {{ schoolClass.curriculumName }}
+                   </td>
+                   <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                       {{ schoolClass.isCurrent ? 'Ongoing' : 'Finished' }}
+                   </td>
+                   <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                       <a [routerLink]="[schoolClass.id]" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">details</a>
+                   </td>
+               </tr>
+           }
+
+        </tbody>
+    </table>
+</div>

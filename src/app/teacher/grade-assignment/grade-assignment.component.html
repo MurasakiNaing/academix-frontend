@@ -1,0 +1,93 @@
+<div>
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Assignment Details</h1>
+        <p class="text-sm text-gray-500 mt-1">View submissions and provide grades for this assignment.</p>
+    </div>
+
+    @if (materialDetails(); as materialDetails) {
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Assignment Info -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h2 class="text-xl font-semibold mb-4">{{ materialDetails.title }}</h2>
+                    <div class="space-y-3 text-sm">
+                        <p class="text-gray-600"><strong class="font-medium text-gray-800">Due Date:</strong> {{ materialDetails.deadline | date: 'MMM d, y, h:mm a' }}</p>
+                        <p class="text-gray-600"><strong class="font-medium text-gray-800">Points:</strong> {{ materialDetails.points }}</p>
+                        <p class="text-gray-600">
+                            <strong class="font-medium text-gray-800 mr-2">Status:</strong>
+                            <span [ngClass]="{
+                                'bg-green-100 text-green-800': !getAssignmentStatus(materialDetails.deadline),
+                                'bg-red-100 text-red-800': getAssignmentStatus(materialDetails.deadline)
+                                }"
+                                class="text-xs font-medium px-2.5 py-0.5 rounded-full">{{ getAssignmentStatus(materialDetails.deadline) ? 'Closed' : 'Open' }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-semibold mb-3">Description</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        {{ materialDetails.description }}
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-semibold mb-3">Attachments</h3>
+                    <ul class="space-y-2">
+                        @for (file of fileUrls(); track $index) {
+                            <li>
+                                <a [href]="file.url" [download]="prepareFileName(file.fileName)" class="flex items-center text-sm text-blue-600 hover:underline">
+                                    <img [src]="getFileIcon(file.type)" class="w-[20px] h-[20px] mr-2" alt=""> {{ prepareFileName(file.fileName) }}
+                                </a>
+                            </li>
+                        }
+                        @for (link of materialDetails.linkUrls; track $index) {
+                            <li>
+                                <a [href]="link" class="flex items-center text-sm text-blue-600 hover:underline">
+                                    <lucide-icon name="link" [size]="20" class="text-black mr-1"></lucide-icon> {{ link }}
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+    
+            <!-- Right Column: Student Submissions -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-xl font-semibold mb-4">Student Submissions (25/30)</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Student Name</th>
+                                <th scope="col" class="px-6 py-3">Status</th>
+                                <th scope="col" class="px-6 py-3">Grade</th>
+                                <th scope="col" class="px-6 py-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-list">
+                            @for (sub of studentsSubmissions(); track $index) {
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{sub.name}}</td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full 
+                                        {{ sub.id ? 'bg-blue-100 text-blue-800' : (isAssignmentOver() ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800')}}">
+                                            {{sub.score != null ? 'Graded' : sub.id ? 'Submitted' : (getAssignmentStatus(materialDetails.deadline) ? 'Not Submitted' : 'Pending')}}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">{{ sub.score != null ? sub.score : (sub.id ? 'To be graded' : (isAssignmentOver() ? 'Not Submitted' : 'Pending Submission.')) }}</td>
+                                    <td class="px-6 py-4">
+                                        <button (click)="openModal($event)" [id]="sub.enrollmentId" class="font-medium text-blue-600 hover:underline cursor-pointer">
+                                            View & Grade
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <app-grade-modal #gradingModal [selected]="selectedStudent()" [assignmentId]="materialDetails.id" [points]="materialDetails.points" (studentGradedOutput)="handleStudentGraded($event)" />
+    }
+
+</div>

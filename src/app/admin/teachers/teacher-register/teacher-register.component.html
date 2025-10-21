@@ -1,0 +1,71 @@
+<h2 class="text-[32px]">Register Teacher</h2>
+<div>
+    <form [formGroup]="registerForm" (submit)="submit()" class="grid grid-cols-12 gap-4 pt-6 pb-8 mb-4">
+        <div class="col-span-12 md:col-span-6 lg:col-span-3 mb-3">
+            <label for="name" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Name</label>
+            <input formControlName="name" id="name" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter Teacher Name" required />
+            @if (registerForm.controls['name'].invalid && (registerForm.controls['name'].dirty || registerForm.controls['name'].touched)) {
+                <span class="text-red-500 text-sm p-1">Name is required</span>
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-3 mb-3">
+            <label for="email" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Email</label>
+            <input formControlName="email" id="email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter email" required />
+            @if (registerForm.controls['email'].invalid && (registerForm.controls['email'].dirty || registerForm.controls['email'].touched)) {
+                @if (registerForm.controls['email'].errors?.["required"]) {
+                    <span class="text-red-500 text-sm p-1">Email is required.</span>
+                }
+                @if (registerForm.controls['email'].errors?.["email"]) {
+                    <span class="text-red-500 text-sm p-1">Email have to be in a correct format.</span>
+                }
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-3 mb-3">
+            <label for="dob" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Date Of Birth</label>
+            <input formControlName="dob" id="dob" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" required />
+            @if (registerForm.controls['dob'].invalid && (registerForm.controls['dob'].dirty || registerForm.controls['dob'].touched)) {
+                <span class="text-red-500 text-sm p-1">Date of Birth is required</span>
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-3 mb-3">
+            <label for="phone" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Phone</label>
+            <input formControlName="phone" id="phone" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter phone" required />
+            @if (registerForm.controls['phone'].invalid && (registerForm.controls['phone'].dirty || registerForm.controls['phone'].touched)) {
+                @if (registerForm.controls['phone'].errors?.["required"]) {
+                    <span class="text-red-500 text-sm p-1">Phone is required.</span>
+                }
+            }
+        </div>
+
+        <div class="col-span-12">
+            @if (subjectMeta() && objectKeys(subjectMeta()).length) {
+                <h4>Subjects</h4>
+                @for (grade of objectKeys(subjectMeta()); track $index) {
+                    <h5 class="text-lg font-semibold mt-4">{{ grade }}</h5>
+                    @for (curriculum of objectKeys(subjectMeta()[grade]); track $index) {
+                        <h6 class="text-md font-medium mt-2 text-blue-600">{{ curriculum }}</h6>
+                        <div class=" grid grid-cols-12 gap-4">
+                            @for (subject of subjectMeta()[grade][curriculum]; track subject.code) {
+                                <div class="col-span-12 sm:col-span-6 md:col-span-3 mb-3">
+                                    <div class="flex items-center ps-3">
+                                        <input (change)="onCheckboxChange($event)" [id]="subject.code" type="checkbox" [value]="subject.code" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500  focus:ring-2">
+                                        <label for="{{ subject.code }}" class="w-full py-3 ms-2 text-sm font-medium text-gray-900">{{ subject.name }}</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            }
+        </div>
+        <div class="col-span-6 mb-3">
+            <button class="flex items-center justify-center gap-2 bg-[#8B5DFF] hover:bg-[#8B50F0] hover:text-[#FFF7D1] text-white font-bold text-[16px] py-2 px-4 w-full rounded-[8px] focus:outline-none focus:shadow-outline mb-3" type="submit">
+                <lucide-icon name="save" class="w-[25px] h-[25px]"></lucide-icon>
+                Register
+            </button> 
+        </div>
+    </form>
+</div>

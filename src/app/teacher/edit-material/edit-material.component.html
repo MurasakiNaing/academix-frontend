@@ -1,0 +1,77 @@
+<div class="relative w-full h-full p-0">
+    <!-- Modal content -->
+    <div class="relative bg-white w-full h-full rounded-none shadow-none">
+      <!-- Modal header -->
+      <div class="flex items-center justify-between p-4 md:p-5 border-b border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-900">Edit Material</h3>
+
+        <div>
+          <button (click)="type() === 'resource' ? saveResource() : saveAssignment()" id="postBtn" class="text-white bg-blue-700 hover:opacity-[90%] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-[25px] text-sm px-5 py-2.5 text-center inline-flex items-center" type="button">
+            Save
+          </button>
+        </div>
+      </div>
+      <!-- Modal body -->
+      <div class="bg-gray-100 p-4 md:p-5 space-y-4 h-[calc(100%-72px)] overflow-auto">
+        <div class="bg-white border rounded-[10px] border-gray-400 w-[100%] p-4">
+            @if (type() === 'resource') {
+                <form [formGroup]="editResourceForm" class="w-[100%] p-4">
+                    <select formControlName="topicId" id="grade" class="bg-gray-50 border-b-2 rounded-0 text-gray-600 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                      <option [value]="'null'">No Topic</option>
+                      @for (topic of topics(); track topic.topicId) {
+                        <option [value]="topic.topicId">{{ topic.topicName }}</option>
+                      }
+                    </select>
+                    <input formControlName="title" id="title" type="text" class="mt-4 bg-gray-50 border-b-2 rounded-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Title" required />
+                    
+                    <textarea formControlName="description" id="description" rows="4" class="mt-4 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-0 border-b-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Description"></textarea>
+        
+                    <input type="file" (change)="onFileSelected($event)" class="hidden" id="resourceFileInput" multiple>
+                </form>
+            }
+    
+            @if (type() === 'assignment') {
+                <form [formGroup]="editAssignmentForm" class="w-[100%] p-4">
+                    <select formControlName="topicId" id="grade" class="bg-gray-50 border-b-2 rounded-0 text-gray-600 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                      <option [value]="'null'">No Topic</option>
+                      @for (topic of topics(); track topic.topicId) {
+                        <option [value]="topic.topicId">{{ topic.topicName }}</option>
+                      }
+                    </select>
+                    <input formControlName="title" id="title" type="text" class="mt-4 bg-gray-50 border-b-2 rounded-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Title" required />
+                    <div class="w-full flex gap-4 mt-3 text-gray-600">
+                      <div class="w-full flex flex-col">
+                        <label for="points">Points</label>
+                        <input formControlName="points" id="points" type="number" class="bg-gray-50 border-b-2 rounded-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 inline-block w-full p-2.5" placeholder="Points">
+                      </div>
+                      <div class="w-full flex flex-col">
+                        <label for="deadline">Deadline</label>
+                        <input formControlName="deadline" id="deadline" class="bg-gray-50 border-b-2 rounded-0 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 inline-block w-full p-2.5" type="datetime-local">
+                      </div>
+                    </div>
+                    <textarea formControlName="description" id="description" rows="4" class="mt-4 block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-0 border-b-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Description"></textarea>
+        
+                    <input type="file" (change)="onFileSelected($event)" class="hidden" id="assignmentFileInput" multiple>
+                </form>
+            }
+            <div class="px-4">
+              <app-resource-preview [files]="selectedFiles()" [links]="links()" role="teacher" (linkRemoveEvent)="removeLink($event)" (fileRemoveEvent)="removeFile($event)" />
+            </div>
+
+        </div>
+
+        <div class="bg-white border rounded-[10px] border-gray-400 w-[100%] p-4">
+          <h3 class="text-gray-600">Attach</h3>
+          <div class="flex gap-5 mt-4">
+            <div class="flex flex-col justify-center items-center">
+              <button (click)="type() === 'resource' ? uploadMaterialFileClicked() : uploadAssignmentFileClicked()" class="rounded-[50%] border border-gray-300 shadow w-[48px] h-[48px] flex items-center justify-center cursor-pointer hover:bg-gray-200">
+                <lucide-icon name="file-up"></lucide-icon>
+              </button>
+              <p class="mt-2 text-gray-600">Upload</p>
+            </div>
+            <app-add-link-modal [type]="type()" (linkAdded)="handleLinkAdded($event)" role="teacher" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

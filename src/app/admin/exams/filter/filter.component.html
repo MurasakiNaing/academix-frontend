@@ -1,0 +1,101 @@
+<div>
+    <div class="flex items-end justify-end mb-3 gap-6">
+        <button (click)="toggleFilter()" class="px-4 py-2 bg-blue-600 text-white rounded-md">
+            Filter
+        </button>
+
+        <div class="inline-block">
+            Showing
+            <select id="pageSize"
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 w-[55px] p-2.5">
+                <option selected value="10">10</option>
+                <option value="20">20</option>
+                <option value="25">25</option>
+                <option value="30">30</option>
+            </select>
+            of {{ resCount() }} results
+        </div>
+    </div>
+    <!-- Toggle Button -->
+
+    <!-- Dropdown Panel: in normal flow -->
+    <div [class.max-h-screen]="showFilter" [class.max-h-0]="!showFilter" [class.opacity-100]="showFilter"
+        [class.opacity-0]="!showFilter"
+        class="overflow-hidden transition-max-height duration-300 ease-in-out bg-white shadow-md border border-gray-200 rounded-md p-0 mt-2"
+        style="transition-property: max-height, padding, opacity" [style.padding]="showFilter ? '1rem' : '0'">
+        <form [formGroup]="filterForm" (submit)="applyFilter()" class="grid grid-cols-12 gap-6">
+
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <label>Status</label>
+                <select id="statusFilter" formControlName="status"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+                    <option [value]="true">Upcoming</option>
+                    <option [value]="false">Finished</option>
+                </select>
+            </div>
+
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <label>Academic Year</label>
+                <select id="academicFilter" formControlName="academicYearId"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+                    <option [value]="null">All Academic Year</option>
+                    @for (year of metadata().academicYears; track year.id) {
+                    <option [value]="year.id">{{ year.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <label>Grade</label>
+                <select id="gradeFilter" formControlName="gradeId" (change)="onCurriculumAndGradeChange()"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+                    <option [value]="null">All Grade</option>
+                    @for (grade of metadata().grades; track grade.id) {
+                    <option [value]="grade.id">{{ grade.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-span-12 md:col-span-6 lg:col-span-3">
+                <label>Curriculum</label>
+                <select id="curriculumFilter" formControlName="curriculumId" (change)="onCurriculumAndGradeChange()"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+                    <option [value]="null">All Curriculum</option>
+                    @for (curriculum of metadata().curriculums; track curriculum.id) {
+                    <option [value]="curriculum.id">{{ curriculum.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                <label>Subject</label>
+                <select id="subjectFilter" formControlName="subjectCode"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full">
+                    <option [value]="null">All Subjects</option>
+                    @for (subject of subjectsMetadata(); track subject.code) {
+                    <option [value]="subject.code">{{ subject.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                <label>From</label>
+                <input formControlName="from" type="date" id="examDateFrom"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+                    placeholder="Enter subject name" required />
+            </div>
+
+            <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                <label>To</label>
+                <input formControlName="to" type="date" id="examDateTo"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+                    placeholder="Enter subject name" required />
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <button type="submit" class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2">Apply Filter</button>
+            </div>
+            <div class="col-span-12 md:col-span-6">
+                <button type="button" (click)="resetFilter()" class="w-full text-white bg-red-600 hover:bg-red-700 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2">Reset Filter</button>
+            </div>
+        </form>
+    </div>
+</div>

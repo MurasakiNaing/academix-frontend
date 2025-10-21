@@ -1,0 +1,68 @@
+@if(dashboardDto(); as dashboardDto) {
+    @if (dashboardDto.classes.length) {
+        <div class="px-6 sm:px-6 lg:px-8 my-8">
+            <app-carousel [title]="'Classes'" [carouselItems]="dashboardDto.classes" [itemTemplate]="classTemplate"></app-carousel>
+            <ng-template #classTemplate let-classItem>
+                <div class="max-w rounded-xl overflow-hidden border border-gray-300">
+                    <a [routerLink]="['/teacher/classes', classItem.classId, classItem.subjectCode]">
+                        <div class="bg-blue-300 h-[300px] w-full flex flex-col justify-end p-4">
+                            <p class="text-white text-2xl font-bold drop-shadow-md">{{ classItem.subjectName }}</p>
+                        </div>
+                    </a>
+                    <div class="px-6 py-4">
+                    <div class="font-bold text-xl mb-2">
+                        <a [routerLink]="['/teacher/classes', classItem.classId, classItem.subjectCode]">
+                            {{ `${classItem.academicYear} ${classItem.curriculum} ${classItem.className}`}}
+                        </a>
+                    </div>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    
+        <!-- Upcoming Periods -->
+        <div class="px-6 sm:px-6 lg:px-8">
+    
+            <h1 class="text-3xl font-bold text-gray-900 mb-5">Upcoming Periods</h1>
+    
+            <div class="relative overflow-x-auto mb-5">
+                <table class="w-full text-sm text-left rtl:text-right text-[16px]">
+                    <thead class="text-md text-gray-800 uppercase bg-gray-50">
+                        <tr class="border-b border-gray-200">
+                            <th class="px-6 py-3">
+                                Class
+                            </th>
+                            <th class="px-6 py-3">
+                                Time
+                            </th>
+                            <th class="px-6 py-3">
+                                Subject
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (period of dashboardDto.upcomingPeriods; track $index) {
+                            <tr class="border-b border-gray-200">
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                                    {{ `${period.academicYear} ${period.className} ${period.curriculum}`}}
+                                </td>
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                                    {{ `${formatTimeTo12HourFmt(period.startTime)} ~ ${formatTimeTo12HourFmt(period.endTime)}` }}
+                                </td>
+                                <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                                    {{ period.subject }}
+                                </td>
+                            </tr>
+                        }
+    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }@else {
+        <div class="w-full h-full flex justify-center items-center">
+            <p>No active classes assigned.</p>
+        </div>
+    }
+}
+

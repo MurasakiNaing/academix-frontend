@@ -1,0 +1,146 @@
+<h2 class="text-[32px]">Register Student</h2>
+
+<div>
+    <form [formGroup]="registerForm" (ngSubmit)="submit()" class="grid grid-cols-12 gap-4 pt-6 pb-8 mb-4">
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 mb-3">
+            <label for="name" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Name</label>
+            <input formControlName="name" id="name" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter Student Name" required />
+            @if (registerForm.controls['name'].invalid && (registerForm.controls['name'].dirty || registerForm.controls['name'].touched)) {
+                <span class="text-red-500 text-sm p-1">Name is required</span>
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 mb-3">
+            <label for="email" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Email</label>
+            <input formControlName="email" id="email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter email" required />
+            @if (registerForm.controls['email'].invalid && (registerForm.controls['email'].dirty || registerForm.controls['email'].touched)) {
+                @if (registerForm.controls['email'].errors?.["required"]) {
+                    <span class="text-red-500 text-sm p-1">Email is required.</span>
+                }
+                @if (registerForm.controls['email'].errors?.["email"]) {
+                    <span class="text-red-500 text-sm p-1">Email have to be in a correct format.</span>
+                }
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-4 mb-3">
+            <label for="dob" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Date Of Birth</label>
+            <input formControlName="dob" id="dob" type="date" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" required />
+            @if (registerForm.controls['dob'].invalid && (registerForm.controls['dob'].dirty || registerForm.controls['dob'].touched)) {
+                <span class="text-red-500 text-sm p-1">Date of Birth is required</span>
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-6 lg:col-span-2 mb-3">
+            <label for="phone" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Phone</label>
+            <input formControlName="phone" id="phone" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter phone" required />
+            @if (registerForm.controls['phone'].invalid && (registerForm.controls['phone'].dirty || registerForm.controls['phone'].touched)) {
+                @if (registerForm.controls['phone'].errors?.["required"]) {
+                    <span class="text-red-500 text-sm p-1">Phone is required.</span>
+                }
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-9 lg:col-span-8 mb-3">
+            <label for="address" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Address</label>
+            <input formControlName="address" id="address" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter Address" required />
+            @if (registerForm.controls['address'].invalid && (registerForm.controls['address'].dirty || registerForm.controls['address'].touched)) {
+                <span class="text-red-500 text-sm p-1">Address is required.</span>
+            }
+        </div>
+
+        <div class="col-span-12 md:col-span-3 lg:col-span-2 mb-3">
+            <label for="curriculumId" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Curriculum</label>
+            <select formControlName="curriculumId" id="curriculumId" (change)="onCurriculumSelected($event); onAcademicYearAndGradeAndCurriculumChange()" id="curriculum" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                <option [value]="''" selected>Choose a curriculum</option>
+                <option value="1">CIE</option>
+                <option value="2">Edexcel</option>
+            </select>
+            @if (registerForm.controls['curriculumId'].invalid && (registerForm.controls['curriculumId'].dirty || registerForm.controls['curriculumId'].touched)) {
+                <span class="text-red-500 text-sm p-1">Please choose a curriculum.</span>
+            }
+        </div>
+
+        <div class="col-span-12 sm:col-span-4 mb-3">
+            <label for="academicYearId" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Academic Year</label>
+            <select formControlName="academicYearId" id="academicYearId" (change)="onAcademicYearAndGradeAndCurriculumChange()" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                <option [value]="''" selected>Choose an Academic Year</option>
+                @if (metadata(); as metadata){
+                    @for (year of metadata.academicYears; track $index) {
+                        <option [value]="year.id">{{ year.name }}</option>
+                    }
+                }
+            </select>
+            @if (registerForm.controls['academicYearId'].invalid && (registerForm.controls['academicYearId'].dirty || registerForm.controls['academicYearId'].touched)) {
+                <span class="text-red-500 text-sm p-1">Please choose an academic year.</span>
+            }
+        </div>
+
+        <div class="col-span-6 sm:col-span-4 mb-3">
+            <label for="gradeId" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Grade</label>
+            <select formControlName="gradeId" id="gradeId" (change)="onAcademicYearAndGradeAndCurriculumChange()" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                <option [value]="''" selected>Choose a grade</option>
+                @if (metadata(); as metadata) {
+                    @for (grade of metadata.grades; track $index) {
+                        <option [value]="grade.id">{{ grade.name }}</option>
+                    }
+                }
+            </select>
+            @if (registerForm.controls['gradeId'].invalid && (registerForm.controls['gradeId'].dirty || registerForm.controls['gradeId'].touched)) {
+                <span class="text-red-500 text-sm p-1">Please choose a Grade.</span>
+            }
+        </div>
+
+        <div class="col-span-6 sm:col-span-4 mb-3">
+            <label for="classId" class="text-[16px] block mb-2 text-sm font-medium text-gray-900">Class</label>
+            <select formControlName="classId" id="classId" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                <option [value]="null" selected>Choose a class</option>
+                @if (classMetadata()) {
+                    @for (class of classMetadata(); track $index) {
+                        <option [value]="class.id">{{ class.name }}</option>
+                    }
+                }
+            </select>
+            @if (registerForm.controls['classId'].invalid && (registerForm.controls['classId'].dirty || registerForm.controls['classId'].touched)) {
+                <span class="text-red-500 text-sm p-1">Please choose a Class.</span>
+            }
+        </div>
+
+        <div class="col-span-12">
+            <div class=" grid grid-cols-12 gap-4">
+                @if (metadata(); as metadata) {
+                    @if (metadata.subjects) {
+                            @for (subject of metadata.subjects; track subject.code) {
+                                <div class="col-span-12 sm:col-span-6 md:col-span-3 mb-3">
+                                    <div class="flex items-center ps-3">
+                                        <input [id]="subject.code" (change)="onCheckboxChange($event)" type="checkbox" [value]="subject.code" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500  focus:ring-2">
+                                        <label for="{{ subject.code }}" class="w-full py-3 ms-2 text-sm font-medium text-gray-900">{{ subject.name }}</label>
+                                    </div>
+                                </div>
+                            }
+                            @if (isSubmitted && registerForm.controls['subjectCodes'].errors?.["minSubjects"]) {
+                                <span class="col-span-12 text-red-500 text-sm p-1">Please select at least 1 subjects.</span>
+                              }
+                        } @else {
+                            <div class="col-span-12 mb-3">
+                                <p class="text-red-500">Select a curriculum.</p>
+                            </div>
+                        }
+                    }
+            </div>
+        </div>
+
+        <div class="col-span-6 mb-3">
+            <button class="flex items-center justify-center gap-2 bg-[#8B5DFF] hover:bg-[#8B50F0] hover:text-[#FFF7D1] text-white font-bold text-[16px] py-2 px-4 w-full rounded-[8px] focus:outline-none focus:shadow-outline mb-3" type="submit">
+                <lucide-icon name="save" class="w-[25px] h-[25px]"></lucide-icon>
+                Register
+            </button> 
+        </div>
+        <div class="col-span-6 mb-3">
+            <button (click)="clearAll()" class="flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 hover:text-[#FFF7D1] text-white font-bold text-[16px] py-2 px-4 w-full rounded-[8px] focus:outline-none focus:shadow-outline mb-3" type="reset">
+                <lucide-icon name="x" class="w-[25px] h-[25px]"></lucide-icon>
+                Clear All
+            </button>
+        </div>
+    </form>
+</div>

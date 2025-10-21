@@ -1,0 +1,107 @@
+<div class="bg-white border border-gray-200 rounded-lg shadow-md pt-5 px-5 mb-5">
+    <h2 class="text-[24px] mb-2">Add Exam</h2>
+    <form (submit)="addExam()" [formGroup]="addExamForm" class="mb-5">
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-2">
+                <input formControlName="name" type="text" id="examName" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter Exam Name" required>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3">
+                <select (change)="onCurriculumAndGradeChange()" formControlName="curriculumId" id="curriculumId" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="null">Select Curriculum</option>
+                    @for (curriculum of metadata().curriculums; track curriculum.id) {
+                        <option [value]="curriculum.id">{{ curriculum.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3">
+                <select (change)="onCurriculumAndGradeChange()" formControlName="gradeId" id="grade" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="null">Select Grade</option>
+                    @for (grade of metadata().grades; track grade.id) {
+                        <option [value]="grade.id">{{ grade.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-span-12 lg:col-span-4">
+                <select formControlName="subjectCode" id="subjectCode" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="null">Select Subject</option>
+                    @for (subject of subjectsMetadata(); track subject.code) {
+                        <option [value]="subject.code">{{ subject.name }}</option>
+                    }
+                </select>
+            </div>
+            
+            <div class="col-span-12 lg:col-span-3">
+                <select formControlName="academicYearId" id="academicYear" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    <option [value]="null">Select Academic Year</option>
+                    @for (year of metadata().academicYears; track year.id) {
+                        <option [value]="year.id">{{ year.name }}</option>
+                    }
+                </select>
+            </div>            
+
+            <div class="col-span-12 lg:col-span-3">
+                <input formControlName="dateTime" type="datetime-local" id="examDate" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Enter subject name" required>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3">
+                <input formControlName="duration" type="number" id="duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Duration in minutes" required>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3">
+                <button type="submit" class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2">Add Exam</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<app-filter [metadata]="metadata()" (filterApplied)="handleFilter($event)" />
+    
+<div class="relative overflow-x-auto mb-5">
+    <table class="w-full text-sm text-left rtl:text-right">
+       <thead class="text-md text-gray-800 uppercase bg-gray-50">
+           <tr class="border-b border-gray-200">
+               <th class="px-6 py-3">Exam</th>
+               <th class="px-6 py-3">Subject Code</th>
+               <th class="px-6 py-3">Subject Name</th>
+               <th class="px-6 py-3">Grade Name</th>
+               <th class="px-6 py-3">Date</th>
+               <th class="px-6 py-3">Time</th>
+               <th class="px-6 py-3">Edit</th>
+           </tr>
+       </thead>
+       <tbody  class="text-[16px]">
+            @for (exam of pageResults().content; track exam.id) {
+                <tr class="border-b border-gray-200">
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.name }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.subjectCode }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.subjectName }} 
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.gradeName}}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.date | date: 'MMMM d, y' }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ formatTime(exam.startTime) }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap w-[250px]">
+                        <a [routerLink]="[exam.id]" class="text-slate-800 hover:text-blue-600  hover:underline font-medium cursor-pointer">
+                            details
+                        </a>
+                    </td>
+                </tr>
+            }
+       </tbody>
+   </table>
+
+</div>
+

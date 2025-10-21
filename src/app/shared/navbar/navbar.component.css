@@ -1,0 +1,17 @@
+.dropdown-menu {
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out, visibility 0.2s;
+    transform: scale(0.95);
+    opacity: 0;
+    visibility: hidden;
+}
+  
+.dropdown-menu.show {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.active-link {
+    background-color: var(--color-gray-800);
+    color: var(--color-white);
+}

@@ -1,0 +1,29 @@
+<div class="grid grid-cols-12 gap-10">
+        <div class="col-span-4 block p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+            <h5 class="col-span-4 mb-2 text-2xl font-bold tracking-tight text-gray-900">Name</h5>
+            <p class="font-normal text-xl text-gray-700">{{ examInfo().name }}</p>
+        </div>
+        <div class="col-span-4 block p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">Date Time</h5>
+            @if (examInfo().date && examInfo().startTime) {
+                <p class="font-normal text-xl text-gray-700">{{ examInfo().date + 'T' + examInfo().startTime | date: 'MMM d, y, h:mm a' }}</p>
+            }
+        </div>
+        <div class="col-span-4 block p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">Duration</h5>
+            <p class="font-normal text-xl text-gray-700">{{ examInfo().duration }}</p>
+        </div>
+        <div class="col-span-4 block p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+            <h5 class="col-span-4 mb-2 text-2xl font-bold tracking-tight text-gray-900">Grade</h5>
+            <p class="font-normal text-xl text-gray-700">{{ examInfo().gradeName }}</p>
+        </div>
+        <div class="col-span-4 block p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">Curriculum</h5>
+            <p class="font-normal text-xl text-gray-700">{{ examInfo().curriculum }}</p>
+        </div>
+        <div class="col-span-4 block p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">Subject</h5>
+            <p class="font-normal text-xl text-gray-700">{{ examInfo().subjectCode }} - {{ examInfo().subjectName }}</p>
+        </div>
+        
+    </div>

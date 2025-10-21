@@ -1,0 +1,63 @@
+@if (submissionDetails(); as submissionDetails) {
+    <div>
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">{{ submissionDetails.assignmentName }}</h1>
+            <p class="text-sm text-gray-500 mt-1">Your submission has been graded.</p>
+        </div>
+    
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+            <!-- Left Column: Grade and Feedback -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Grade Card -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h2 class="text-xl font-semibold mb-4">Your Grade</h2>
+                    <div class="flex items-baseline space-x-2">
+                        <p class="text-5xl font-bold text-blue-600">{{ submissionDetails.score }}</p>
+                        <span class="text-2xl text-gray-500">/ {{ submissionDetails.total }}</span>
+                    </div>
+                        <p class="text-sm text-gray-500 mt-2">Graded on: {{ submissionDetails.gradedTime | date: 'MMM d, y, h:mm a' }}</p>
+                </div>
+    
+                <!-- Feedback Card -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h2 class="text-xl font-semibold mb-4">Teacher's Feedback</h2>
+                    <div class="prose prose-sm max-w-none text-gray-600 leading-relaxed">
+                        <p>{{ submissionDetails.feedback }}</p>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Right Column: Submission Details -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-semibold mb-4">Assignment Info</h3>
+                    <div class="space-y-3 text-sm">
+                        <p class="text-gray-600"><strong class="font-medium text-gray-800">Due Date:</strong> {{ submissionDetails.deadline | date: 'MMM d, y, h:mm a' }}</p>
+                        <p class="text-gray-600"><strong class="font-medium text-gray-800">Status:</strong> <span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Graded</span></p>
+                    </div>
+                </div>
+    
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-semibold mb-4">Your Submission</h3>
+                    <p class="text-sm text-gray-500 mb-4">Submitted on: {{ submissionDetails.submittedTime | date: 'MMM d, y, h:mm a' }}</p>
+                    <ul class="space-y-2">
+                        @for (file of fileUrls(); track $index) {
+                            <li>
+                                <a [href]="file.url" [download]="prepareFileName(file.fileName)" class="flex items-center text-sm text-blue-600 hover:underline p-2 rounded-md bg-gray-100 hover:bg-gray-200">
+                                    <img [src]="getFileIcon(file.type)" class="w-[20px] h-[20px] mr-2" alt=""> {{ prepareFileName(file.fileName) }}
+                                </a>
+                            </li>
+                        }
+                        @for (link of submissionDetails?.linkUrls; track $index) {
+                            <a [href]="link" class="flex items-center text-sm p-2 rounded-md bg-gray-100 hover:bg-gray-200 text-blue-600 hover:underline">
+                                <lucide-icon name="link" [size]="20" class="text-black mr-1"></lucide-icon> 
+                                <span>{{ link }}</span>
+                            </a>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+}

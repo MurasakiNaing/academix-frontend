@@ -1,0 +1,32 @@
+@if (studentClassDetails(); as studentClassDetails) {
+    @if (studentClassDetails.teacherName) {
+        <div>
+            <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">{{ `${studentClassDetails.subjectCode} - ${studentClassDetails.subjectName}` }}</h1>
+                <p class="text-lg text-gray-600 mt-2">Instructor: <span class="font-semibold text-indigo-600">{{ studentClassDetails.teacherName }}</span></p>
+            </div>
+    
+            <div>
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800">Class Schedule</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                       @for (schedule of studentClassDetails.schedule; track $index) {
+                           <div class="bg-white p-5 rounded-lg shadow-sm flex items-center space-x-4">
+                               <div class="bg-indigo-100 p-3 rounded-full">
+                                    <lucide-icon class="w-6 h-6 text-indigo-600" name="calendar"></lucide-icon>
+                               </div>
+                               <div>
+                                   <p class="font-semibold text-gray-700">{{ schedule.day }}</p>
+                                   <p class="text-gray-500">{{ `${convertToTwelveHoursFormat(schedule.startTime)} - ${convertToTwelveHoursFormat(schedule.endTime)}` }}</p>
+                               </div>
+                           </div>
+                       }
+                    </div>
+            </div>
+    
+            <app-details-tab [classId]="classId()" [subjectCode]="subjectCode()" />
+        </div>
+    } @else {
+        <p>Teacher yet to be assigned.</p>
+    }
+        
+}

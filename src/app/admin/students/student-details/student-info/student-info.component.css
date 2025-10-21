@@ -1,0 +1,8 @@
+.info-table td {
+    padding: 10px 10px 10px 0px;
+}
+
+.info-table .info-value {
+    width: 100%;
+    padding-left: 30px;
+}

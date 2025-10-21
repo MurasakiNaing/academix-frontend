@@ -1,0 +1,23 @@
+@if(dashboardDto(); as dashboardDto) {
+    @if (dashboardDto.classes.length) {
+        <div class="px-6 sm:px-6 lg:px-8 my-8">
+            <app-carousel [title]="'Classes'" [carouselItems]="dashboardDto.classes" [itemTemplate]="classTemplate"></app-carousel>
+            <ng-template #classTemplate let-classItem>
+                <div class="max-w rounded-xl overflow-hidden border border-gray-300">
+                    <a [routerLink]="['/student/classes', classItem.classId, classItem.subjectCode]">
+                        <div class="bg-blue-300 h-[300px] w-full flex flex-col justify-end p-4">
+                            <p class="text-white text-2xl font-bold drop-shadow-md">{{ classItem.subjectName }}</p>
+                        </div>
+                    </a>
+                    <div class="px-6 py-4">
+                    <div class="font-bold text-xl mb-2">
+                        <a [routerLink]="['/student/classes', classItem.classId, classItem.subjectCode]">
+                            {{ `${classItem.academicYear} ${classItem.curriculum} ${classItem.className}`}}
+                        </a>
+                    </div>
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+    }
+}

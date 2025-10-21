@@ -1,0 +1,18 @@
+<div class="w-full font-sans">
+    <div class="flex justify-between items-center border-b border-gray-300 mt-3">
+        <h1 class="text-[1.5rem]">Students</h1>
+        <p>{{ students().length }} Students</p>
+    </div>
+    <div class="flex items-center mt-3">
+        <label class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 transition">
+            <input type="checkbox" (click)="selectAll($event)" [checked]="isAllSelected()" class="w-5 h-5 text-blue-600 rounded border-2 focus:outline-none focus:ring-0 border-gray-600 cursor-pointer" />
+        </label>
+        <button [disabled]="!isAtLeastOneSelected()" (click)="sendEMail()" class="text-[#0B57D0] border border-gray-500 rounded-[25px] text-sm px-5 py-2 inline-flex items-center hover:bg-[#0b57d0]/8 cursor-pointer focus:outline-none
+         disabled:text-gray-400 disabled:border-gray-300 disabled:bg-gray-100 disabled:cursor-default" type="button">
+            Email Students
+        </button>
+    </div>
+    @for (student of students(); track student.id) {
+        <app-student-row [student]="student" [isChecked]="isStudentSelected(student.id)" (checkboxClickedEvent)="checkboxClicked($event)" />
+    }
+</div>

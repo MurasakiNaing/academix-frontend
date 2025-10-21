@@ -1,0 +1,25 @@
+<div class="relative overflow-x-auto mb-5">
+    <table class="w-full text-sm text-left rtl:text-right">
+       <thead class="text-md text-gray-800 uppercase bg-gray-50">
+           <tr class="border-b border-gray-200">
+               <th class="px-6 py-3">Name</th>
+               <th class="px-6 py-3">Examinee Count</th>
+               <th class="px-6 py-3"></th>
+           </tr>
+       </thead>
+       <tbody  class="text-[16px]">
+            @for (sc of classList(); track sc.id) {
+                <tr class="border-b border-gray-200">
+                    <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ sc.name }}
+                    </td>
+                    <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ sc.studentCount }}
+                    </td>
+                    <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        View Scores
+                    </td>
+                </tr>
+            }
+       </tbody>
+   </table>

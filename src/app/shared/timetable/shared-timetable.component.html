@@ -1,0 +1,49 @@
+@if (showGrid()) {
+
+    <div class="grid overflow-scroll" [ngStyle]="gridStyles">
+      <!-- Empty Slot -->
+      <div></div>
+      @for (day of days(); track $index) {
+        <div class="">{{ day }}</div>
+      }
+    
+      @for (time of timeSlots(); track $index) {
+        <!-- Time Label -->
+        <div class="flex justify-end items-start mr-4" [ngClass]="time.endsWith(':30') ? 'text-xs text-gray-500' : ''">
+          {{ time }}
+        </div>
+    
+        <!-- If it's the start of the break -->
+        @if (time === break().startTime) {
+          <div class="text-sm italic text-center bg-yellow-200 border p-1 font-semibold"
+              [style.grid-column]="'2 / span 7'">
+            Break ({{ break().startTime }} - {{ break().endTime }})
+          </div>
+        }
+        <!-- Otherwise, render regular day cells -->
+        @else {
+          @for (day of days(); track $index) {
+            @if (!isPeriodSpanned(day, time)) {
+              @if (hasPeriod(day, time)) {
+                <div class="bg-blue-100 flex justify-center text-center items-center border p-1 {{ role() === 'admin' ? 'cursor-pointer' : '' }}"
+                    [style.grid-row]="'span ' + getRowSpan(period()[day][time])"
+                    [attr.data-day]="day" [attr.data-time]="time" (click)="handleCellClicked($event)">
+                  {{ period()[day][time].subject.name }}
+                  <br>
+                  @if (period()[day][time].teacher) {
+                    {{ period()[day][time].teacher.name }}
+                  } @else {
+                    {{ `${period()[day][time].classInfo.curriculumName} - ${period()[day][time].classInfo.className} (${period()[day][time].classInfo.academicYear})` }}
+                  }
+                </div>
+              } @else {
+                  @if (time !== timetableDto().endTime) {
+                    <div class="border {{ role() === 'admin' ? 'cursor-pointer' : '' }}" [attr.data-day]="day" [attr.data-time]="time" (click)="handleCellClicked($event)"></div>
+                  }
+              }
+            }
+          }
+        }
+      }
+    </div>
+}

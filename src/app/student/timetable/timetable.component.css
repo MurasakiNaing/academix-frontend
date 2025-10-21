@@ -1,0 +1,23 @@
+.timetable {
+  border-radius: 10px;
+}
+
+.timetable > .cell, .time-col, .day {
+  border: 1px solid black;
+  padding: 10px;
+  border-radius: 10px;
+  height: 100px;
+  font-size: var(--text-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell {
+    background-color: var(--color-gray-300);
+    cursor: pointer;
+}
+
+.cell:hover {
+    background-color: var(--color-gray-400);
+}

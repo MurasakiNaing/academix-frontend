@@ -1,0 +1,14 @@
+<div>
+    <h2 class="text-[24px] mb-2">{{ `${teacherClassesDto().academicYear} ${teacherClassesDto().curriculum} ${teacherClassesDto().className}`}}</h2>
+    
+    <!-- info -->
+    <div class="max-w rounded-xl overflow-hidden border border-gray-300">
+        <div class="px-6 py-4 text-[18px]">
+            <h4>Schedule: {{ teacherClassesDto().classDays }}</h4>
+            <h4>Subject: {{ teacherClassesDto().subjectName }}</h4>
+        </div>
+    </div>
+
+    <app-details-tabs />
+
+</div>

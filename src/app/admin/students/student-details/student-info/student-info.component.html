@@ -1,0 +1,127 @@
+<div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm mb-5">
+    <div>
+        <h2 class="text-2xl font-semibold text-gray-800">{{ studentDetails().name }}</h2>
+        <p class="text-gray-500">Student ID: {{ studentDetails().id }}</p>
+        @if (studentDetails().currentEnrollment) {
+            <p class="text-indigo-600 font-medium mt-1">Grade: {{ studentDetails().currentEnrollment.gradeName }}</p>
+            <p class="text-indigo-600 font-medium mt-1">Class: {{ getClassName() }}</p>
+            <p class="text-indigo-600 font-medium mt-1">Academic Year: {{ studentDetails().currentEnrollment.academicYear }}</p>
+        } @else {
+            <p class="text-green-600 font-medium mt-1">Currently not enrolled in any classes.</p>
+        }
+        
+    </div>
+</div>
+
+@if (studentDetails().currentEnrollment) {
+    <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm mb-8">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold">Current Subjects</h3>
+            <button id="editSubjectsBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 ease-in-out transform hover:scale-105">
+                Edit Subjects
+            </button>
+        </div>
+        <div id="currentSubjectsList" class="space-y-2">
+            @for (subject of studentDetails().currentEnrollment.subjects; track subject.code) {
+                <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1.5 rounded-full inline-block mr-2 mb-2">{{ subject.name }}</span>
+            }
+        </div>
+    </div>
+}
+
+<!-- Buttons List -->
+<div class="flex mt-6 mb-2 gap-5">
+    <button type="button"
+        class="px-5 py-3 text-base font-medium text-center inline-flex items-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none">
+        <lucide-icon name="mail-plus"></lucide-icon>&nbsp;Send Email
+    </button>
+    <button type="button" [ngClass]="{
+        'bg-red-600 hover:bg-red-700': studentDetails().isActive,
+        'bg-green-600 hover:bg-green-700': !studentDetails().isActive,                        
+    }"
+        class="px-5 py-3 text-base font-medium text-center inline-flex items-center text-white rounded-lg focus:ring-4 focus:outline-none">
+        <lucide-icon [name]="studentDetails().isActive? 'x' : 'check'"></lucide-icon>&nbsp;Deactivate Account
+    </button>
+</div>
+
+<!-- Student Information Tabs -->
+<div class="font-medium">
+    <div>
+        <!-- Academic History -->
+        <input type="radio" name="tab" id="history" class="hidden peer/history" />
+        <label for="history"
+            class="me-2 text-lg inline-block p-4 border-b-2 border-transparent rounded-t-lg cursor-pointer hover:text-gray-600 hover:border-gray-300 peer-checked/history:text-blue-600 peer-checked/history:border-blue-600">
+            Academic History
+        </label>
+
+        <!-- About -->
+        <input type="radio" name="tab" id="about" class="hidden peer/about" checked />
+        <label for="about"
+            class="me-2 text-lg inline-block p-4 border-b-2 border-transparent rounded-t-lg cursor-pointer hover:text-gray-600 hover:border-gray-300 peer-checked/about:text-blue-600 peer-checked/about:border-blue-600">
+            About
+        </label>
+
+        <div class="border-b"></div>
+
+        <div class="hidden peer-checked/history:block mt-4">
+            <p class="text-[16px] text-gray-600">Previous Enrollments</p>
+            <table class="w-full text-left rtl:text-right mt-4 text-[16px]">
+                <thead class="text-md text-gray-800 uppercase bg-gray-50">
+                    <tr class="border-b border-gray-200">
+                        <th class="px-6 py-3">Class</th>
+                        <th class="px-6 py-3">Grade</th>
+                        <th class="px-6 py-3">Academic Year</th>
+                        <th class="px-6 py-3">Curriculum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (enrollment of studentDetails().previousEnrollments; track $index) {
+                        <tr>
+                            <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{ enrollment.className }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{ enrollment.gradeName }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{ enrollment.academicYear }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">{{ enrollment.curriculum }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hidden peer-checked/about:block mt-4">
+            <!-- Contacts Info -->
+            <div class="mt-5">
+                <p class="text-[16px] text-gray-600">Contact Information</p>
+                <table class="text-lg table info-table">
+                    <tbody>
+                        <tr>
+                            <td class="info-label">Phone:</td>
+                            <td class="info-value">{{ studentDetails().phone }}</td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Email:</td>
+                            <td class="info-value">{{ studentDetails().email }}</td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Address:</td>
+                            <td class="info-value">{{ studentDetails().address }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Basic Info -->
+            <div class="mt-3">
+                <p class="text-[16px] text-gray-600">Basic Information</p>
+                <table class="text-lg table info-table">
+                    <tbody>
+                        <tr>
+                            <td class="info-label">Birthday:</td>
+                            <td class="info-value">{{ studentDetails().dob | date: 'MMMM d, y' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

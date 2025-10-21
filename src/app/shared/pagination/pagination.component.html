@@ -1,0 +1,35 @@
+<div class="flex items-center justify-center mt-5">
+    <nav>
+      <ul class="inline-flex -space-x-px text-base h-10">
+        <li>
+            <a (click)="firstPage()" class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700">
+                <lucide-icon name="chevrons-left"></lucide-icon>
+            </a>
+        </li>
+        <li>
+            <a (click)="previousPage()" class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 hover:bg-gray-100 hover:text-gray-700">
+                <lucide-icon name="chevron-left"></lucide-icon>
+            </a>
+        </li>
+
+        @for (page of getPaginationRange(); track $index) {
+            <li>
+                <a (click)="onPageChange(page)" class="flex cursor-pointer items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700" [ngClass]="(pagination().pageNo + 1) === page? 'active' : ''">
+                    {{ page }}
+                </a>
+            </li>
+        }
+        
+        <li>
+            <a (click)="nextPage()" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700">
+                <lucide-icon name="chevron-right"></lucide-icon>
+            </a>
+        </li>
+        <li>
+            <a (click)="lastPage()" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700">
+                <lucide-icon name="chevrons-right"></lucide-icon>
+            </a>
+        </li>
+      </ul>
+    </nav>
+</div>

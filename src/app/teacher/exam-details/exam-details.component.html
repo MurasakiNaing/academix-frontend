@@ -1,0 +1,111 @@
+@if (examDetails(); as examDetails) {
+    <div>
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-slate-900">Exam Grading & Results</h1>
+            <p class="text-slate-500 mt-1">Review submissions, assign grades, and provide feedback for the midterm exam.</p>
+        </header>
+    
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Exam Details Card -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center">
+                    <lucide-icon name="sticky-note" class="mr-2 text-indigo-500"></lucide-icon>
+                    Exam Details
+                </h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 text-sm">
+                    <div>
+                        <p class="text-slate-500">Exam Title</p>
+                        <p class="font-semibold text-slate-700">{{ examDetails.examDetails.title }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">Grade</p>
+                        <p class="font-semibold text-slate-700">{{ examDetails.examDetails.grade }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">Subject</p>
+                        <p class="font-semibold text-slate-700">{{ examDetails.examDetails.subjectCode + ' - ' + examDetails.examDetails.subjectName }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">Teacher</p>
+                        <p class="font-semibold text-slate-700">John Doe</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">Exam Datetime</p>
+                        <p class="font-semibold text-slate-700">{{ examDetails.examDetails.examDate + 'T' + examDetails.examDetails.startTime | date: 'MMMM d, y, h:mm a' }}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">Duration</p>
+                        <p class="font-semibold text-slate-700">{{ examDetails.examDetails.duration }} minutes</p>
+                    </div>
+                    <div><p class="text-slate-500">Total Marks</p><p class="font-semibold text-slate-700">100</p></div>
+                    <div><p class="text-slate-500">Passing Marks</p><p class="font-semibold text-slate-700">40</p></div>
+                </div>
+            </div>
+    
+            <!-- Statistics Summary Card -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2 text-indigo-500"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+                    Statistics Summary
+                </h2>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between items-center">
+                        <p class="text-slate-500">Total Students Assigned</p>
+                        <p class="font-bold text-slate-700 text-base">{{ examDetails.students.length }}</p>
+                    </div>
+                    <div class="flex justify-between items-center"><p class="text-slate-500">Students Graded</p><p class="font-bold text-green-600 text-base">{{ getGradedCount() }}</p></div>
+                    <div class="flex justify-between items-center"><p class="text-slate-500">Students Pending</p><p class="font-bold text-amber-600 text-base">{{ getPendingCount() }}</p></div>
+                    <div class="border-t border-slate-200 my-2"></div>
+                    <div class="flex justify-between items-center"><p class="text-slate-500">Average Score</p><p class="font-bold text-indigo-600 text-base">{{ getAverageScore() }}</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-t-2xl shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between">
+                <div class="p-6 border-b border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900">Student Submissions</h2>
+                    <p class="text-sm text-slate-500 mt-1">Enter scores and provide feedback for each student.</p>
+                </div>
+
+                @if (hasAnyChanges()) {
+                    <div class="p-6">
+                        <button (click)="saveExamGrades()" class="text-white bg-indigo-600 hover:opacity-[90%] rounded-[25px] shadow-lg focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium text-sm px-5 py-2.5 text-center inline-flex items-center">Save Grades</button>
+                    </div>
+                }
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-slate-500">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Student Name</th>
+                            <th scope="col" class="px-6 py-3">Status</th>
+                            <th scope="col" class="px-6 py-3">Score (/100)</th>
+                            <th scope="col" class="px-6 py-3 text-center">Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-list">
+                        @for (result of examDetails.students; track result.enrollmentId) {
+                            <tr class="border-b border-b-slate-300">
+                                <td class="px-6 py-4 font-medium text-slate-900 whitespace-nowrap">{{ result.studentName }}</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-full" [ngClass]="result.examResultId !== null ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'">{{ result.examResultId !== null ? 'Graded' : 'Pending' }}</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="relative w-24">
+                                        <input type="number" [id]="'score-' + result.enrollmentId" [(ngModel)]="result.score" (ngModelChange)="onScoreChanged(result.enrollmentId)" class="bg-slate-100 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5 disabled:opacity-50 disabled:cursor-not-allowed" placeholder="N/A" min="0" max="100">
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <app-feedback-modal [enrollmentId]="result.enrollmentId" [studentName]="result.studentName" [feedback]="result.feedback" 
+                                    (feedbackAdded)="handleFeedbackAdded($event)" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

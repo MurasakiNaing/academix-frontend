@@ -1,0 +1,45 @@
+@if (exams().length) {
+    <div class="relative overflow-x-auto mb-5">
+    <table class="w-full text-sm text-left rtl:text-right">
+       <thead class="text-md text-gray-800 uppercase bg-gray-50">
+           <tr class="border-b border-gray-200">
+               <th class="px-6 py-3">Exam</th>
+               <th class="px-6 py-3">Subject Code</th>
+               <th class="px-6 py-3">Subject Name</th>
+               <th class="px-6 py-3">Grade Name</th>
+               <th class="px-6 py-3">Date</th>
+               <th class="px-6 py-3"></th>
+           </tr>
+       </thead>
+       <tbody  class="text-[16px]">
+            @for (exam of exams(); track exam.id) {
+                <tr class="border-b border-gray-200">
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.name }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.subjectCode }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.subjectName }} 
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.gradeName}}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                        {{ exam.date + 'T' + exam.startTime | date: 'MMM d, y, h:mm a' }}
+                    </td>
+                    <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap w-[250px]">
+                        <a [routerLink]="['/teacher/exams', exam.id, subjectCode() , classId()]" class="text-slate-800 hover:text-blue-600  hover:underline font-medium cursor-pointer">
+                            details
+                        </a>
+                    </td>
+                </tr>
+            }
+       </tbody>
+   </table>
+
+</div>
+} @else {
+    <p>No exams.</p>
+}

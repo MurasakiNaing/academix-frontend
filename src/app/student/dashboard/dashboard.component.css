@@ -1,0 +1,10 @@
+.dropdown-menu {
+  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+.dropdown-menu.show {
+  transform: scale(1);
+  opacity: 1;
+}

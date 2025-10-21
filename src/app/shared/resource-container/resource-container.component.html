@@ -1,0 +1,47 @@
+<div class="group cursor-pointer">
+    <div [routerLink]="[material().deadline ? 'assignment/' + material().id : 'resource/' + material().id]" class="flex w-full px-3 py-3 rounded-[8px] justify-between hover:shadow-lg hover:border hover:border-gray-200">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 rounded-[50%] border-gray-300 w-[40px] h-[40px] flex justify-center items-center text-white">
+                @if (material().deadline) {
+                    <lucide-icon name="clipboard-list"></lucide-icon>
+                } @else {
+                    <lucide-icon name="album"></lucide-icon>
+                }
+            </div>
+            <h3>{{ material().title }}</h3>
+        </div>
+        <div class="flex items-center gap-3 text-gray-600">
+            @if (material().type === 'resource') {
+                <p class="text-[12px]">Posted {{ material().postedDate | date: 'MMM d, y' }}</p>
+            } @else {
+                <p class="text-[12px]">Due {{ material().deadline | date: 'MMM d, y, h:mm a' }}</p>
+            }
+            @if (role() === 'teacher') {
+                <div class="relative inline-block">
+                    <button
+                    (click)="$event.stopPropagation()"
+                    [id]="'dropdownBtn' + material().id" type="button" 
+                    class="peer rounded-full w-[40px] h-[40px] flex justify-center items-center hover:bg-gray-200">
+                        <lucide-icon name="ellipsis-vertical"></lucide-icon>
+                    </button>
+    
+                    <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded px-2 py-1 opacity-0 peer-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10 whitespace-nowrap">
+                        More Options
+                    </div>
+    
+                    <div [id]="'actionDropdown' + material().id" class="absolute mt-2 right-0 z-20 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44">
+                        <ul class="py-2 text-sm text-gray-700">
+                        <li>
+                            <a (click)="$event.stopPropagation()" id="material" class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Edit</a>
+                        </li>
+                        <li>
+                            <a (click)="delete(); $event.stopPropagation()" class="block px-4 py-2 hover:bg-gray-100">Delete</a>
+                        </li>
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="border-b border-gray-300 w-full group-hover:border-0"></div>
+</div>

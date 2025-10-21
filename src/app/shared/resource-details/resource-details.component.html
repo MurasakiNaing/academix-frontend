@@ -1,0 +1,158 @@
+<div>
+    @if (materialDetails()?.isGraded && role == 'student') {
+        <div class="flex justify-end">
+            <a [routerLink]="['/student/assignment/', materialDetails()?.id, 'submission', enrollmentId]" class="flex gap-2 text-sm items-center text-blue-600 cursor-pointer hover:underline">
+                Go to submission details
+                <lucide-icon name="move-right" [size]="14"></lucide-icon>
+            </a>
+        </div>
+    }
+    <!-- Header -->
+    <div class="pt-3 border-b border-gray-200 flex justify-between items-center">
+        <div class="flex justify-between w-[100%]">
+            @if (materialDetails()?.deadline) {
+                <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+                    <lucide-icon name="clipboard-list" [size]="30" class="text-blue-500 mr-1"></lucide-icon>
+                    Assignment Details
+                </h1>
+
+            } @else {
+                <h1 class="text-3xl font-bold text-gray-900 flex items-center">
+                    <lucide-icon name="album" [size]="30" class="text-blue-500 mr-1"></lucide-icon>
+                    Resource Details
+                </h1>
+            }
+            @if (role === 'teacher') {
+                <div class="relative inline-block">
+                    <button
+                    id="moreOptionBtn" type="button" 
+                    class="peer cursor-pointer rounded-full w-[40px] h-[40px] flex justify-center items-center hover:bg-gray-200">
+                        <lucide-icon name="ellipsis-vertical"></lucide-icon>
+                    </button>
+    
+                    <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs rounded px-2 py-1 opacity-0 peer-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10 whitespace-nowrap">
+                        More Options
+                    </div>
+    
+                    <div id="moreOptionDropdown" class="absolute mt-2 hidden right-0 z-20 bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44">
+                        <ul class="py-2 text-sm text-gray-700">
+                            <li>
+                                <a [routerLink]="['edit']" id="material" class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Edit</a>
+                            </li>
+                            @if (materialDetails()?.deadline) {
+                                <li>
+                                    <a [routerLink]="['/teacher/classes', classId, 'assignment', materialId ,'grade']" id="material" class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Grade Assignment</a>
+                                </li>
+                            }
+                            <li>
+                                <a  class="block cursor-pointer px-4 py-2 hover:bg-gray-100">Delete</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (materialDetails(); as materialDetails) {
+        <!-- Resource Information -->
+        <div class="py-6 space-y-4">
+            <div class="flex flex-col sm:flex-row">
+                <span class="w-full sm:w-1/10 font-semibold text-gray-600">Topic:</span>
+                <span class="w-full sm:w-9/10 text-gray-800 bg-blue-100 px-3 py-1 rounded-md">{{ materialDetails.topicName }}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row">
+                <span class="w-full sm:w-1/10 font-semibold text-gray-600">Title:</span>
+                <span class="w-full sm:w-9/10 text-gray-800 bg-blue-100 px-3 py-1 rounded-md">{{ materialDetails.title }}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row">
+                <span class="w-full sm:w-1/10 font-semibold text-gray-600">Type:</span>
+                <span class="w-full sm:w-9/10 text-gray-800 bg-green-100 px-3 py-1 rounded-md">{{ materialDetails.deadline ? 'Assignment' : 'Resource' }}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row">
+                <span class="w-full sm:w-1/10 font-semibold text-gray-600">Posted On:</span>
+                <span class="w-full sm:w-9/10 text-gray-800">{{ materialDetails.postedDate | date: 'MMM d, y' }}</span>
+            </div>
+            @if (materialDetails.deadline) {
+                <div class="flex flex-col sm:flex-row">
+                    <span class="w-full sm:w-1/10 font-semibold text-gray-600">Deadline:</span>
+                    <span class="w-full sm:w-9/10 text-gray-800">{{ materialDetails.deadline | date: 'MMM d, y, h:mm a' }}</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row">
+                    <span class="w-full sm:w-1/10 font-semibold text-gray-600">Points:</span>
+                    <span class="w-full sm:w-9/10 text-gray-800">{{ materialDetails.points }}</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row">
+                    <span class="w-full sm:w-1/10 font-semibold text-gray-600">Status:</span>
+                    <span class="w-full sm:w-9/10 text-gray-800">{{  materialDetails.isGraded ? 'Graded' : submissionStatus() }}</span>
+                </div>
+            }
+
+            <div>
+                <span class="font-semibold text-gray-600">Description:</span>
+                <p class="text-gray-700 leading-relaxed p-2 mt-2 w-[100%] border border-gray-300 rounded-md">
+                    {{ materialDetails.description }}
+                </p>
+            </div>
+        </div>
+    
+        <!-- Files Section -->
+        @if (fileUrls().length) {
+            <div class="py-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-folder-open mr-2"></i>Files</h2>
+                <div class="border-t border-gray-200 pt-4 sm:flex grid grid-cols-2 gap-4">
+                    <!-- Image File -->
+                     @for (file of fileUrls(); track $index) {
+                         <div class="group relative bg-gray-50 p-3 rounded-lg text-center w-50 transition-shadow duration-300 hover:shadow-lg truncate-text">
+                            @if (isImage(file.type)) {
+                                <img [src]="file.url" alt="Image Diagram" class="rounded-md mb-2 object-cover" style="max-width: 150px; max-height: 150px;">
+                            } @else {
+                                <img [src]="getFileIcon(file.type)" alt="Image Diagram" class="w-40 h-40 rounded-md mb-2">
+                            }
+                            <a [href]="file.url" [download]="prepareFileName(file.fileName)" class="text-sm text-gray-800 font-medium truncate hover:underline hover:text-blue-500 cursor-pointer">
+                                {{ prepareFileName(file.fileName) }}
+                            </a>
+                         </div>
+                     }
+                </div>
+            </div>
+        }
+
+        <!-- Links Section -->
+        @if (materialDetails.linkUrls.length) {
+            <div class="py-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-3 flex items-center"><i class="fas fa-link mr-2"></i>Links</h2>
+                <div class="border-t border-gray-200 pt-4 space-y-4">
+                    @for (link of linkPreviews(); track $index) {
+                        <div class="relative flex flex-col md:flex-row w-full bg-white shadow-sm border border-slate-200 rounded-lg my-2 group">
+                            <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="flex w-full">
+                                <div class="relative cursor-pointer p-2.5 shrink-0 w-fit overflow-hidden hidden sm:block">
+                                    <img [src]="link.image" alt="Preview" style="max-width: 150px; max-height: 150px;" />
+                                </div>
+                                <div class="flex items-center p-2.5">
+                                    <div>
+                                        <p class="group-hover:text-blue-600 group-hover:underline">{{ link.title }}</p>
+                                        <p class="text-gray-500">{{ link.description }}</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                    @if(!linkPreviews().length) {
+                        <!-- Spinner -->
+                         <div class="w-[100%] flex justify-center items-center">
+                             <div class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                         </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Assginment Submission -->
+        @if (role === 'student' && materialDetails.deadline) {
+            <app-assignment-upload [assignmentId]="materialId" [enrollmentId]="enrollmentId" [deadline]="materialDetails.deadline" (submissionStatusOutput)="getSubmissionStatus($event)" />
+        }
+    }
+</div>
